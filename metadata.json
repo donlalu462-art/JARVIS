@@ -1,0 +1,6 @@
+{
+  "name": "JARVIS Android AI Assistant",
+  "description": "Complete native Android Kotlin + Jetpack Compose personal AI assistant (Hindi & Hinglish, Android 9+ / Realme C1 2GB RAM) with a secure Gemini backend and live simulator.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

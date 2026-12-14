@@ -1,0 +1,100 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Chakra Petch', system-ui, -apple-system, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #06090F;
+    color: #E2E8F0;
+    letter-spacing: 0.01em;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.jarvis-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+@keyframes jarvis-orbit-cw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes jarvis-orbit-ccw {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes jarvis-ring {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+
+.animate-jarvis-orbit-cw {
+  animation: jarvis-orbit-cw 18s linear infinite;
+  transform-origin: center;
+}
+
+.animate-jarvis-orbit-cw-fast {
+  animation: jarvis-orbit-cw 5.5s linear infinite;
+  transform-origin: center;
+}
+
+.animate-jarvis-orbit-ccw {
+  animation: jarvis-orbit-ccw 12s linear infinite;
+  transform-origin: center;
+}
+
+.animate-jarvis-orbit-ccw-fast {
+  animation: jarvis-orbit-ccw 3.8s linear infinite;
+  transform-origin: center;
+}
+
+.animate-jarvis-ring {
+  animation: jarvis-ring 2.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-jarvis-orbit-cw,
+  .animate-jarvis-orbit-cw-fast,
+  .animate-jarvis-orbit-ccw,
+  .animate-jarvis-orbit-ccw-fast,
+  .animate-jarvis-ring {
+    animation: none;
+  }
+}
